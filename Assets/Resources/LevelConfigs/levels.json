@@ -1,0 +1,651 @@
+{
+    "levels": [
+        {
+            "levelId": 1,
+            "targetScore": 1,
+            "targetNumbers": [
+                3
+            ],
+            "initialBalls": [
+                1,
+                2
+            ]
+        },
+        {
+            "levelId": 2,
+            "targetScore": 1,
+            "targetNumbers": [
+                4
+            ],
+            "initialBalls": [
+                2,
+                2
+            ]
+        },
+        {
+            "levelId": 3,
+            "targetScore": 1,
+            "targetNumbers": [
+                5
+            ],
+            "initialBalls": [
+                2,
+                3
+            ]
+        },
+        {
+            "levelId": 4,
+            "targetScore": 1,
+            "targetNumbers": [
+                6
+            ],
+            "initialBalls": [
+                3,
+                3
+            ]
+        },
+        {
+            "levelId": 5,
+            "targetScore": 1,
+            "targetNumbers": [
+                7
+            ],
+            "initialBalls": [
+                3,
+                4
+            ]
+        },
+        {
+            "levelId": 6,
+            "targetScore": 1,
+            "targetNumbers": [
+                8
+            ],
+            "initialBalls": [
+                4,
+                4,
+                1
+            ]
+        },
+        {
+            "levelId": 7,
+            "targetScore": 1,
+            "targetNumbers": [
+                9
+            ],
+            "initialBalls": [
+                4,
+                5,
+                2
+            ]
+        },
+        {
+            "levelId": 8,
+            "targetScore": 1,
+            "targetNumbers": [
+                10
+            ],
+            "initialBalls": [
+                5,
+                5,
+                3
+            ]
+        },
+        {
+            "levelId": 9,
+            "targetScore": 1,
+            "targetNumbers": [
+                11
+            ],
+            "initialBalls": [
+                5,
+                6,
+                2,
+                4
+            ]
+        },
+        {
+            "levelId": 10,
+            "targetScore": 1,
+            "targetNumbers": [
+                12
+            ],
+            "initialBalls": [
+                6,
+                6,
+                3,
+                5
+            ]
+        },
+        {
+            "levelId": 11,
+            "targetScore": 1,
+            "targetNumbers": [
+                13
+            ],
+            "initialBalls": [
+                6,
+                7,
+                2,
+                5
+            ]
+        },
+        {
+            "levelId": 12,
+            "targetScore": 1,
+            "targetNumbers": [
+                14
+            ],
+            "initialBalls": [
+                7,
+                7,
+                3,
+                6
+            ]
+        },
+        {
+            "levelId": 13,
+            "targetScore": 1,
+            "targetNumbers": [
+                15
+            ],
+            "initialBalls": [
+                7,
+                8,
+                4,
+                6
+            ]
+        },
+        {
+            "levelId": 14,
+            "targetScore": 1,
+            "targetNumbers": [
+                16
+            ],
+            "initialBalls": [
+                8,
+                8,
+                3,
+                7
+            ]
+        },
+        {
+            "levelId": 15,
+            "targetScore": 1,
+            "targetNumbers": [
+                18
+            ],
+            "initialBalls": [
+                9,
+                9,
+                4,
+                7
+            ]
+        },
+        {
+            "levelId": 16,
+            "targetScore": 1,
+            "targetNumbers": [
+                20
+            ],
+            "initialBalls": [
+                8,
+                12,
+                5,
+                9
+            ]
+        },
+        {
+            "levelId": 17,
+            "targetScore": 1,
+            "targetNumbers": [
+                22
+            ],
+            "initialBalls": [
+                10,
+                12,
+                6,
+                9
+            ]
+        },
+        {
+            "levelId": 18,
+            "targetScore": 1,
+            "targetNumbers": [
+                24
+            ],
+            "initialBalls": [
+                11,
+                13,
+                7,
+                10
+            ]
+        },
+        {
+            "levelId": 19,
+            "targetScore": 1,
+            "targetNumbers": [
+                27
+            ],
+            "initialBalls": [
+                13,
+                14,
+                8,
+                12
+            ]
+        },
+        {
+            "levelId": 20,
+            "targetScore": 1,
+            "targetNumbers": [
+                30
+            ],
+            "initialBalls": [
+                14,
+                16,
+                9,
+                13
+            ]
+        },
+        {
+            "levelId": 21,
+            "targetScore": 1,
+            "targetNumbers": [
+                2
+            ],
+            "initialBalls": [
+                6,
+                3,
+                1,
+                4
+            ]
+        },
+        {
+            "levelId": 22,
+            "targetScore": 1,
+            "targetNumbers": [
+                3
+            ],
+            "initialBalls": [
+                12,
+                4,
+                2,
+                5
+            ]
+        },
+        {
+            "levelId": 23,
+            "targetScore": 1,
+            "targetNumbers": [
+                4
+            ],
+            "initialBalls": [
+                20,
+                5,
+                3,
+                6
+            ]
+        },
+        {
+            "levelId": 24,
+            "targetScore": 1,
+            "targetNumbers": [
+                5
+            ],
+            "initialBalls": [
+                30,
+                6,
+                4,
+                7
+            ]
+        },
+        {
+            "levelId": 25,
+            "targetScore": 1,
+            "targetNumbers": [
+                6
+            ],
+            "initialBalls": [
+                42,
+                7,
+                5,
+                8
+            ]
+        },
+        {
+            "levelId": 26,
+            "targetScore": 1,
+            "targetNumbers": [
+                7
+            ],
+            "initialBalls": [
+                56,
+                8,
+                6,
+                9
+            ]
+        },
+        {
+            "levelId": 27,
+            "targetScore": 1,
+            "targetNumbers": [
+                8
+            ],
+            "initialBalls": [
+                72,
+                9,
+                7,
+                10
+            ]
+        },
+        {
+            "levelId": 28,
+            "targetScore": 1,
+            "targetNumbers": [
+                9
+            ],
+            "initialBalls": [
+                90,
+                10,
+                8,
+                11
+            ]
+        },
+        {
+            "levelId": 29,
+            "targetScore": 1,
+            "targetNumbers": [
+                10
+            ],
+            "initialBalls": [
+                120,
+                12,
+                9,
+                11
+            ]
+        },
+        {
+            "levelId": 30,
+            "targetScore": 1,
+            "targetNumbers": [
+                12
+            ],
+            "initialBalls": [
+                144,
+                12,
+                10,
+                13
+            ]
+        },
+        {
+            "levelId": 31,
+            "targetScore": 1,
+            "targetNumbers": [
+                8
+            ],
+            "initialBalls": [
+                48,
+                6,
+                3,
+                5,
+                7
+            ]
+        },
+        {
+            "levelId": 32,
+            "targetScore": 1,
+            "targetNumbers": [
+                10
+            ],
+            "initialBalls": [
+                70,
+                7,
+                4,
+                6,
+                8
+            ]
+        },
+        {
+            "levelId": 33,
+            "targetScore": 1,
+            "targetNumbers": [
+                12
+            ],
+            "initialBalls": [
+                96,
+                8,
+                5,
+                7,
+                9
+            ]
+        },
+        {
+            "levelId": 34,
+            "targetScore": 1,
+            "targetNumbers": [
+                14
+            ],
+            "initialBalls": [
+                126,
+                9,
+                6,
+                8,
+                10
+            ]
+        },
+        {
+            "levelId": 35,
+            "targetScore": 1,
+            "targetNumbers": [
+                15
+            ],
+            "initialBalls": [
+                150,
+                10,
+                7,
+                8,
+                11
+            ]
+        },
+        {
+            "levelId": 36,
+            "targetScore": 1,
+            "targetNumbers": [
+                16
+            ],
+            "initialBalls": [
+                192,
+                12,
+                7,
+                9,
+                11
+            ]
+        },
+        {
+            "levelId": 37,
+            "targetScore": 1,
+            "targetNumbers": [
+                18
+            ],
+            "initialBalls": [
+                216,
+                12,
+                8,
+                10,
+                13
+            ]
+        },
+        {
+            "levelId": 38,
+            "targetScore": 1,
+            "targetNumbers": [
+                20
+            ],
+            "initialBalls": [
+                240,
+                12,
+                9,
+                11,
+                14
+            ]
+        },
+        {
+            "levelId": 39,
+            "targetScore": 1,
+            "targetNumbers": [
+                24
+            ],
+            "initialBalls": [
+                288,
+                12,
+                11,
+                13,
+                15
+            ]
+        },
+        {
+            "levelId": 40,
+            "targetScore": 1,
+            "targetNumbers": [
+                25
+            ],
+            "initialBalls": [
+                300,
+                12,
+                12,
+                13,
+                16
+            ]
+        },
+        {
+            "levelId": 41,
+            "targetScore": 1,
+            "targetNumbers": [
+                20
+            ],
+            "initialBalls": [
+                3,
+                7,
+                4,
+                6
+            ]
+        },
+        {
+            "levelId": 42,
+            "targetScore": 1,
+            "targetNumbers": [
+                24
+            ],
+            "initialBalls": [
+                5,
+                7,
+                4,
+                8
+            ]
+        },
+        {
+            "levelId": 43,
+            "targetScore": 1,
+            "targetNumbers": [
+                30
+            ],
+            "initialBalls": [
+                6,
+                9,
+                7,
+                8
+            ]
+        },
+        {
+            "levelId": 44,
+            "targetScore": 1,
+            "targetNumbers": [
+                32
+            ],
+            "initialBalls": [
+                5,
+                11,
+                7,
+                9
+            ]
+        },
+        {
+            "levelId": 45,
+            "targetScore": 1,
+            "targetNumbers": [
+                36
+            ],
+            "initialBalls": [
+                8,
+                10,
+                6,
+                12
+            ]
+        },
+        {
+            "levelId": 46,
+            "targetScore": 1,
+            "targetNumbers": [
+                40
+            ],
+            "initialBalls": [
+                9,
+                11,
+                7,
+                13
+            ]
+        },
+        {
+            "levelId": 47,
+            "targetScore": 1,
+            "targetNumbers": [
+                42
+            ],
+            "initialBalls": [
+                8,
+                13,
+                10,
+                11
+            ]
+        },
+        {
+            "levelId": 48,
+            "targetScore": 1,
+            "targetNumbers": [
+                48
+            ],
+            "initialBalls": [
+                11,
+                13,
+                9,
+                15
+            ]
+        },
+        {
+            "levelId": 49,
+            "targetScore": 1,
+            "targetNumbers": [
+                50
+            ],
+            "initialBalls": [
+                12,
+                13,
+                10,
+                15
+            ]
+        },
+        {
+            "levelId": 50,
+            "targetScore": 1,
+            "targetNumbers": [
+                60
+            ],
+            "initialBalls": [
+                14,
+                16,
+                13,
+                17
+            ]
+        }
+    ]
+}
