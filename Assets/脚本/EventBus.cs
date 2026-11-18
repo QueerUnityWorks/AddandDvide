@@ -27,6 +27,12 @@ public static class EventBus
     // 关卡通过事件（GameManager -> PlayerData / UI）
     public static event Action<int> OnLevelCompleted;
 
+    // 场景切换事件（SceneController -> AudioManager 切换背景音乐）
+    public static event Action<SceneType> OnSceneChanged;
+
+    // 音乐开关事件（MusicToggleButton -> AudioManager）
+    public static event Action<bool> OnMusicToggle;
+
     public static void RaiseOnBallClicked(BallController ball) => OnBallClicked?.Invoke(ball);
 
     public static void RaiseOnModeChanged() => OnModeChanged?.Invoke();
@@ -40,4 +46,8 @@ public static class EventBus
     public static void RaiseOnLevelEntered(LevelData levelData) => OnLevelEntered?.Invoke(levelData);
 
     public static void RaiseOnLevelCompleted(int levelId) => OnLevelCompleted?.Invoke(levelId);
+
+    public static void RaiseOnSceneChanged(SceneType sceneType) => OnSceneChanged?.Invoke(sceneType);
+
+    public static void RaiseOnMusicToggle(bool isMusicOn) => OnMusicToggle?.Invoke(isMusicOn);
 }

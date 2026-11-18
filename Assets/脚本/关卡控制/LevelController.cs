@@ -102,7 +102,8 @@ public class LevelController : MonoBehaviour
         }
 
         // 与选关场景进入游戏场景一致：把下一关的关卡 id 作为参数传给 LoadLevel。
-        LoadLevel(CurrentLevelId + 1);
+        if (HasLevel(CurrentLevelId + 1)) LoadLevel(CurrentLevelId + 1);
+        else LoadLevelChooseScene();
     }
 
     /// <summary>重新加载当前关卡。</summary>
@@ -241,6 +242,7 @@ public class LevelController : MonoBehaviour
 
     public void LoadLevelChooseScene()
     {
+        Time.timeScale = 1f;
         sceneController.LoadSceneByName(fallbackSceneName);
     }
 

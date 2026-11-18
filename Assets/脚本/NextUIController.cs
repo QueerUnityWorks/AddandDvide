@@ -5,6 +5,8 @@ public class NextUIController : MonoBehaviour
 {
     [Header("下一关 UI")]
     public UIConmonController uiConmonController;
+    public TMPro.TextMeshProUGUI summaryText;
+    public TMPro.TextMeshProUGUI nextButtonText;
 
     [Header("进入关卡时自动关闭")]
     [SerializeField] private bool closeWhenLevelEntered = true;
@@ -39,6 +41,13 @@ public class NextUIController : MonoBehaviour
 
     private void HandleLevelCompleted(int completedLevelId)
     {
+        if (summaryText != null) summaryText.text = $"第 {completedLevelId} 关完成，继续收获新数字！";
+        if (nextButtonText != null)
+        {
+            bool hasNext = LevelController.Instance != null && LevelController.Instance.HasLevel(completedLevelId + 1);
+            nextButtonText.text = hasNext ? "下一关" : "返回选关";
+            if (!hasNext && summaryText != null) summaryText.text = "全部关卡已完成，太棒了！";
+        }
         if (uiConmonController != null) uiConmonController.OpenCanvas();
     }
 

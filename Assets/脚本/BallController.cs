@@ -45,16 +45,17 @@ public class BallController : MonoBehaviour
     [Header("碰撞体（可拖拽绑定，默认自动获取自身 Collider2D）")]
     public Collider2D ballCollider;
 
+    [Header("显示直径（世界单位）")]
+    [SerializeField, Min(0.1f)] private float minimumDiameter = 0.78f;
+    [SerializeField, Min(0.1f)] private float maximumDiameter = 1.02f;
+    [SerializeField, Min(2)] private int maximumSizeNumber = 60;
+
     private SpriteRenderer spriteRenderer;
-    private Vector3 originalScale;
 
     #region 生命周期
     private void Awake()
     {
-        selfObject = gameObject;
-        spriteRenderer = GetComponent<SpriteRenderer>();
-        originalScale = transform.localScale;
-        if (ballCollider == null) ballCollider = GetComponent<Collider2D>();
+        CacheComponents();
 
         EnsureDefaultFruitRanges();
         ApplyFruitSprite();
@@ -83,6 +84,13 @@ public class BallController : MonoBehaviour
     {
         EventBus.OnModeChanged -= HandleModeChanged;
         EventBus.OnSelectionCleared -= ClearState;
+    }
+
+    private void LateUpdate()
+    {
+        if (numberText == null || spriteRenderer == null) return;
+        numberText.transform.rotation = Quaternion.identity;
+        numberText.transform.position = spriteRenderer.bounds.center;
     }
     #endregion
 
@@ -144,6 +152,19 @@ public class BallController : MonoBehaviour
         if (numberText != null)
         {
             numberText.text = number.ToString();
+            numberText.enableWordWrapping = false;
+            numberText.enableAutoSizing = true;
+            numberText.fontSizeMin = 1f;
+            numberText.fontSizeMax = 14f;
+            numberText.alignment = TextAlignmentOptions.Center;
+            if (spriteRenderer != null && spriteRenderer.sprite != null)
+            {
+                Vector2 size = spriteRenderer.sprite.bounds.size;
+                numberText.rectTransform.sizeDelta = new Vector2(size.x * 0.68f, size.y * 0.5f);
+                numberText.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+                numberText.margin = Vector4.zero;
+                numberText.transform.localPosition = spriteRenderer.sprite.bounds.center;
+            }
         }
     }
 
@@ -163,11 +184,19 @@ public class BallController : MonoBehaviour
 
     public void SetNumber(int value)
     {
+        CacheComponents();
         number = value;
         ApplyFruitSprite();
         UpdateNumberText();
         ApplyScale();
         SyncColliderSize();
+    }
+
+    private void CacheComponents()
+    {
+        selfObject = gameObject;
+        if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
+        if (ballCollider == null) ballCollider = GetComponent<Collider2D>();
     }
 
     private void EnsureDefaultFruitRanges()
@@ -193,7 +222,21 @@ public class BallController : MonoBehaviour
     /// <summary>控制自身 scale 的自动函数。</summary>
     public void ApplyScale()
     {
-        transform.localScale = originalScale * GetScaleMultiplier();
+        if (spriteRenderer == null || spriteRenderer.sprite == null) return;
+
+        Vector2 size = spriteRenderer.sprite.bounds.size;
+        float spriteDiameter = Mathf.Max(size.x, size.y);
+        if (spriteDiameter <= 0f) return;
+
+        float progress = Mathf.Clamp01(Mathf.Log(Mathf.Max(1, number), 2f) /
+            Mathf.Log(Mathf.Max(2, maximumSizeNumber), 2f));
+        float diameter = Mathf.Lerp(minimumDiameter, Mathf.Max(minimumDiameter, maximumDiameter), progress);
+        Vector3 parentScale = transform.parent != null ? transform.parent.lossyScale : Vector3.one;
+        float worldScale = diameter / spriteDiameter;
+        transform.localScale = new Vector3(
+            worldScale / Mathf.Max(0.0001f, Mathf.Abs(parentScale.x)),
+            worldScale / Mathf.Max(0.0001f, Mathf.Abs(parentScale.y)),
+            1f);
         SyncColliderSize();
     }
 
@@ -209,22 +252,14 @@ public class BallController : MonoBehaviour
 
         if (ballCollider is CircleCollider2D circle)
         {
+            circle.offset = spriteRenderer.sprite.bounds.center;
             circle.radius = Mathf.Max(size.x, size.y) * 0.5f;
         }
         else if (ballCollider is BoxCollider2D box)
         {
+            box.offset = spriteRenderer.sprite.bounds.center;
             box.size = size;
         }
-    }
-
-    /// <summary>缩放倍率：当前暂时返回 1 * 原有大小。</summary>
-    private float GetScaleMultiplier()
-    {  
-        int count = number;
-        if(count >1)
-        return Mathf.Log(count) ; // 示例：根据数字大小调整缩放
-        else
-        return 0.5f; // 数字为 1 时稍微缩小
     }
     #endregion
 }

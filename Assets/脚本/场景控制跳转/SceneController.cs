@@ -1,3 +1,4 @@
+using System.IO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -15,6 +16,7 @@ public class SceneController : MonoBehaviour
             return;
         }
 
+        NotifySceneChanged(SceneUtility.GetScenePathByBuildIndex(sceneId));
         SceneManager.LoadScene(sceneId);
     }
 
@@ -38,6 +40,7 @@ public class SceneController : MonoBehaviour
             return;
         }
 
+        NotifySceneChanged(sceneName);
         SceneManager.LoadScene(sceneName);
     }
 
@@ -46,4 +49,23 @@ public class SceneController : MonoBehaviour
 
     /// <summary>按名称或路径跳转，供代码调用。</summary>
     public void LoadScene(string sceneName) => LoadSceneByName(sceneName);
+
+    /// <summary>跳转前广播场景类型，供 AudioManager 等模块切换音乐。</summary>
+    private static void NotifySceneChanged(string sceneNameOrPath)
+    {
+        EventBus.RaiseOnSceneChanged(SceneTypeFromName(sceneNameOrPath));
+    }
+
+    /// <summary>由场景名称或路径解析出场景类型。</summary>
+    private static SceneType SceneTypeFromName(string sceneNameOrPath)
+    {
+        string name = Path.GetFileNameWithoutExtension(sceneNameOrPath);
+        switch (name)
+        {
+            case "LevelChooseScene": return SceneType.LevelChoose;
+            case "GameScene": return SceneType.Game;
+            case "StartScene":
+            default: return SceneType.MainMenu;
+        }
+    }
 }

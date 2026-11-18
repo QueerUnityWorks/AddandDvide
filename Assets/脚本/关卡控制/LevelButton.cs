@@ -12,6 +12,7 @@ public class LevelButton : MonoBehaviour
     [Header("组件绑定")]
     [SerializeField] private Button button;
     public TextMeshProUGUI levelIdText;
+    public TextMeshProUGUI statusText;
 
     private void Awake()
     {
@@ -40,7 +41,25 @@ public class LevelButton : MonoBehaviour
     {
         int maxCompletedLevel = PlayerData.Instance != null ? PlayerData.Instance.GetPlayerLevel() : 0;
         bool hasConfig = LevelController.Instance == null || LevelController.Instance.HasLevel(levelId);
-        gameObject.SetActive(hasConfig && levelId <= maxCompletedLevel + 1);
+        bool isUnlocked = levelId <= maxCompletedLevel + 1;
+        gameObject.SetActive(hasConfig);
+        if (button == null) button = GetComponent<Button>();
+        button.interactable = hasConfig && isUnlocked;
+        bool isCompleted = levelId <= maxCompletedLevel;
+        if (button.targetGraphic != null)
+        {
+            button.targetGraphic.color = !isUnlocked ? new Color(0.85f, 0.89f, 0.85f) :
+                isCompleted ? new Color(0.78f, 0.93f, 0.79f) : new Color(1f, 0.83f, 0.36f);
+        }
+        if (levelIdText != null)
+        {
+            levelIdText.color = isUnlocked ? new Color(0.15f, 0.28f, 0.2f) : new Color(0.47f, 0.55f, 0.49f);
+        }
+        if (statusText != null)
+        {
+            statusText.text = !isUnlocked ? "未解锁" : isCompleted ? "已完成" : "开始";
+            statusText.color = isUnlocked ? new Color(0.22f, 0.38f, 0.25f) : new Color(0.47f, 0.55f, 0.49f);
+        }
 
         UpdateLevelIdText();
     }
