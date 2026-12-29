@@ -1,0 +1,51 @@
+name: Publish WebGL
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release tag
+        required: true
+        type: string
+
+concurrency:
+  group: game-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and check Unity build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          gh release download --repo "$GITHUB_REPOSITORY" --pattern Number-JC-WebGL.zip -- "$TAG"
+          unzip -q Number-JC-WebGL.zip -d site
+          test -s site/index.html
+          test -s site/Build/*.loader.js
+          test -s site/Build/*.framework.js
+          test -s site/Build/*.data
+          node -e 'new WebAssembly.Module(require("fs").readFileSync(process.argv[1]))' site/Build/*.wasm
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
